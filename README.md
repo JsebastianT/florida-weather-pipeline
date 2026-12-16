@@ -4,10 +4,20 @@
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![PostgreSQL](https://img.shields.io/badge/postgresql-16-blue)
 ![Docker](https://img.shields.io/badge/docker-compose-blue)
+![Daily run](https://github.com/JsebastianT/florida-weather-pipeline/actions/workflows/daily-run.yml/badge.svg)
 
 An end-to-end ETL pipeline that pulls hourly weather data for five Florida cities from the
 [Open-Meteo API](https://open-meteo.com/), cleans and validates it with Python, and loads it into
 PostgreSQL on a schedule. The whole stack runs with one command through Docker Compose.
+
+**It runs itself:** a GitHub Actions workflow executes the pipeline every morning against a fresh
+PostgreSQL service, then publishes the charts and summary below.
+
+## Latest run
+
+<!-- LATEST:START -->
+_The first scheduled run will publish charts here._
+<!-- LATEST:END -->
 
 ## Architecture
 
@@ -19,6 +29,8 @@ flowchart LR
     D --> E[(PostgreSQL<br/>weather_hourly)]
     D --> F[(PostgreSQL<br/>pipeline_runs)]
     E --> G[SQL analytics]
+    E --> H[Report<br/>matplotlib charts]
+    H --> I[README<br/>updated daily]
 ```
 
 | Step | What it does |
@@ -27,10 +39,12 @@ flowchart LR
 | **Transform** | Flattens the JSON, types the columns, drops nulls, rejects out-of-range values and removes duplicate keys. |
 | **Load** | Upserts rows on `(city, observed_at)`, so re-running never creates duplicates. |
 | **Monitor** | Every run is logged in `pipeline_runs` with its status, row count and error message. |
+| **Report** | Builds light and dark charts and a daily summary table, and writes them into this README. |
+| **Schedule** | GitHub Actions runs the whole flow every day and commits the fresh results. |
 
 ## Tech stack
 
-Python 3.12 · pandas · SQLAlchemy 2 · PostgreSQL 16 · Docker Compose · pytest · Ruff · GitHub Actions
+Python 3.12 · pandas · SQLAlchemy 2 · PostgreSQL 16 · matplotlib · Docker Compose · pytest · Ruff · GitHub Actions
 
 ## Quick start
 
@@ -55,6 +69,7 @@ pip install -r requirements-dev.txt
 export DATABASE_URL=postgresql+psycopg2://pipeline:pipeline@localhost:5432/weather
 python -m pipeline.main            # one run
 python -m pipeline.main --interval 3600   # every hour
+python -m pipeline.report          # rebuild charts and the README summary
 ```
 
 ## Data model
@@ -90,7 +105,8 @@ make lint   # ruff check + format check
 ```
 
 The tests cover extraction (retries and failures with a mocked HTTP session), transformation
-(typing, validation, deduplication) and loading (idempotent upserts and run logging). GitHub Actions runs
+(typing, validation, deduplication), loading (idempotent upserts and run logging) and reporting
+(chart files and README updates). GitHub Actions runs
 lint and tests on every push.
 
 ## Project structure
@@ -102,6 +118,8 @@ pipeline/
   transform.py   cleaning and validation with pandas
   load.py        schema, upserts and run log with SQLAlchemy
   main.py        entry point (single run or interval scheduler)
+  report.py      charts and README summary with matplotlib
+docs/images/     charts published by the daily run
 sql/analytics.sql
 tests/
 Dockerfile
