@@ -16,22 +16,22 @@ PostgreSQL service, then publishes the charts and summary below.
 ## Latest run
 
 <!-- LATEST:START -->
-_Last run: January 01, 2027 at 13:54 ET · 360 hourly rows loaded_
+_Last run: January 02, 2027 at 12:27 ET · 360 hourly rows loaded_
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/temperature-dark.png"/>
   <img src="docs/images/temperature-light.png" alt="Hourly temperature in five Florida cities" width="100%"/>
 </picture>
 
-**Today (Jan 01)**
+**Today (Jan 02)**
 
 | City | Low (°C) | High (°C) | Avg humidity (%) | Rain (mm) |
 | --- | ---: | ---: | ---: | ---: |
-| Tampa | 8.2 | 21.5 | 69 | 0.0 |
-| Miami | 12.9 | 22.1 | 79 | 0.0 |
-| Orlando | 7.8 | 20.2 | 69 | 0.0 |
-| Jacksonville | 3.7 | 14.8 | 74 | 0.0 |
-| Tallahassee | 1.0 | 15.6 | 58 | 0.0 |
+| Tampa | 6.8 | 20.9 | 73 | 0.0 |
+| Miami | 13.3 | 22.4 | 67 | 0.0 |
+| Orlando | 5.7 | 20.3 | 64 | 0.0 |
+| Jacksonville | 4.0 | 17.7 | 77 | 0.0 |
+| Tallahassee | 2.9 | 19.0 | 73 | 0.0 |
 <!-- LATEST:END -->
 
 ## Architecture
